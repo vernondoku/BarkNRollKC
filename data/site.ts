@@ -10,7 +10,7 @@ export const site = {
   url: "https://barknrollkc.com",
   phone: "(816) 300-2348",
   phoneHref: "tel:+18163002348",
-  email: "info@barknrollkc.com",
+  email: "barknrollkc@gmail.com",
   serviceArea: "Kansas City and surrounding areas, both sides of the state line",
   // The only booking entry point. Swap this for the Bark n' Roll booking platform
   // when Phase 1 ships; nothing else on the site needs to change.
