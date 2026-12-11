@@ -27,7 +27,7 @@ const jsonLd = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Mobile dog grooming services",
-    itemListElement: services.map((s) => ({ "@type": "Offer", price: s.pricing[0].price.replace("$", ""), priceCurrency: "USD", itemOffered: { "@type": "Service", name: s.name, description: s.short } })),
+    itemListElement: services.map((s) => ({ "@type": "Offer", price: s.pricing[0].price.replace(/[^0-9.]/g, ""), priceCurrency: "USD", itemOffered: { "@type": "Service", name: s.name, description: s.short } })),
   },
 };
 

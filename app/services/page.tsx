@@ -3,8 +3,8 @@ import { services, addOns, site } from "@/data/site";
 import { ServiceIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Services — Mobile De-Shed Packages & Nail Care",
-  description: "Double-coat and short-coat de-shed packages and nail care, with real prices — mobile, in Kansas City.",
+  title: "Services & Pricing — Mobile De-Shed, Baths & Nail Care",
+  description: "Double-coat de-sheds, flat-coat baths and nail care, priced by weight — mobile, in Kansas City.",
   alternates: { canonical: "/services/" },
 };
 
@@ -15,7 +15,7 @@ export default function ServicesPage() {
         <div className="wrap" style={{ display: "block" }}>
           <span className="kicker">Services</span>
           <h1>What we do, exactly</h1>
-          <p className="lede">De-shed packages and nail care for dogs that shed. No styled haircuts — if you need one, our sister company <a href={site.haircutReferral.url}>{site.haircutReferral.name}</a> has you. Prices below are what you&rsquo;ll see when you book.</p>
+          <p className="lede">De-sheds, baths and nail care for dogs that shed. No styled haircuts — if you need one, our sister company <a href={site.haircutReferral.url}>{site.haircutReferral.name}</a> has you. Prices below are what you&rsquo;ll see when you book.</p>
           <p><a className="btn btn-primary" href={site.bookingUrl}>Book now</a></p>
         </div>
       </section>
@@ -37,7 +37,7 @@ export default function ServicesPage() {
                 <ul>{s.includes.map((i) => <li key={i}>{i}</li>)}</ul>
                 <h3 style={{ fontSize: "1.2rem", marginTop: 18 }}>Pricing</h3>
                 <table className="pricing">
-                  <tbody>{s.pricing.map((p) => <tr key={p.label}><td>{p.label}</td><td>{s.priceNote ? "Starting at " : ""}{p.price}</td></tr>)}</tbody>
+                  <tbody>{s.pricing.map((p) => <tr key={p.label}><td>{p.label}</td><td>{p.price}</td></tr>)}</tbody>
                 </table>
                 {s.priceNote && <p className="muted" style={{ fontSize: ".9rem" }}>{s.priceNote}</p>}
                 <p style={{ marginTop: 16 }}><a className="btn btn-secondary" href={site.bookingUrl}>Book {s.name.toLowerCase()}</a></p>

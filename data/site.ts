@@ -6,7 +6,7 @@ export const site = {
   legalName: "Bark N Roll KC",
   tagline: "Mobile baths, de-shedding and maintenance grooming — at your door.",
   description:
-    "Bark n' Roll KC is a mobile dog bathing and de-shedding service in Kansas City. Double-coat and short-coat de-shed packages and nail care — done in a fully equipped van at your home.",
+    "Bark n' Roll KC is a mobile dog bathing and de-shedding service in Kansas City. Double-coat de-sheds, flat-coat baths and nail care, priced by weight — done in a fully equipped van at your home.",
   url: "https://barknrollkc.com",
   phone: "(816) 300-2348",
   phoneHref: "tel:+18163002348",
@@ -30,61 +30,52 @@ export type Service = {
   detail: string;
   forWhom: string;
   includes: string[];
-  // Real prices from the MoeGo booking page (what the customer sees when they book).
+  // Prices mirror Pet Rinse Repeat's MoeGo catalog (see data/pricing.ts).
   pricing: { label: string; price: string }[];
   priceNote?: string;
   icon: "bath" | "deshed" | "shave" | "nails" | "paws" | "ears" | "teeth";
   featured?: boolean;
 };
 
-// Mirrors the services switched on for online booking in MoeGo — nothing else is listed.
 export const services: Service[] = [
   {
     slug: "double-coat-deshed",
-    name: "Double Coat De-Shed — The Works!",
-    short: "The full de-shed package for dogs with an undercoat.",
+    name: "Double Coat De-Shed",
+    short: "The full de-shed treatment for dogs with an undercoat. Billed by time.",
     detail:
-      "For Huskies, Shepherds, Goldens, Corgis, Aussies and any dog with an undercoat. Luxury bath with warm towel service, high-velocity blow dry, brush out, feet/feather/skirt/booty trim, nail care (Dremel included), ear cleaning and teeth brushing.",
+      "For Huskies, Shepherds, Goldens, Corgis, Aussies and any dog with an undercoat. Luxury bath with warm towel service, high-velocity blow dry, brush out, feet/feather/skirt/booty trim, nail care (Dremel included), ear cleaning and teeth brushing. Priced by the hour — heavier undercoats take longer.",
     forWhom: "Double-coated breeds and heavy shedders.",
     includes: [
       "Luxury bath w/ warm towel service",
       "High-velocity blow dry",
-      "Brush out",
+      "Brush out and undercoat removal",
       "Feet / feather / skirt / booty trim",
       "Nail care (Dremel included)",
       "Ear cleaning",
       "Teeth brushing",
     ],
     pricing: [
-      { label: "Small", price: "$120" },
-      { label: "Medium", price: "$150" },
-      { label: "Large", price: "$180" },
+      { label: "Small / Medium (1–57 lb)", price: "$130/hr" },
+      { label: "Large (58–80 lb)", price: "$170/hr" },
     ],
-    priceNote: "Starting at — final price confirmed by size and coat when you book.",
+    priceNote: "First hour is the starting price; booked in 15-minute steps up to 2 hrs (2.5 hrs for Large). 81+ lb quoted by phone.",
     icon: "deshed",
     featured: true,
   },
   {
-    slug: "short-coat-deshed",
-    name: "Short Coat De-Shed — The Works!",
-    short: "The full package for short and flat coats that still shed.",
+    slug: "flat-coat-bath",
+    name: "Flat Coat Bath & Brush Out",
+    short: "Fixed-price bath and brush for short and smooth coats.",
     detail:
-      "For Labs, Pit mixes, Boxers, Beagles, Frenchies and friends. Luxury bath with warm towel service, high-velocity blow dry, brush out, nail care (Dremel included), ear cleaning and teeth brushing.",
+      "For Labs, Pit mixes, Boxers, Beagles, Frenchies and friends. Luxury bath with warm towel service, high-velocity blow dry and a full brush out to pull the loose hair before it ends up on your couch.",
     forWhom: "Short, smooth and flat-coated dogs of any size.",
-    includes: [
-      "Luxury bath w/ warm towel service",
-      "High-velocity blow dry",
-      "Brush out",
-      "Nail care (Dremel included)",
-      "Ear cleaning",
-      "Teeth brushing",
-    ],
+    includes: ["Luxury bath w/ warm towel service", "High-velocity blow dry", "Brush out"],
     pricing: [
-      { label: "Small", price: "$90" },
-      { label: "Medium", price: "$110" },
-      { label: "Large", price: "$130" },
+      { label: "Small (1–22 lb)", price: "$100" },
+      { label: "Medium (23–57 lb)", price: "$120" },
+      { label: "Large (58–80 lb)", price: "$140" },
+      { label: "Extra Large (81–120 lb)", price: "$165" },
     ],
-    priceNote: "Starting at — final price confirmed by size and coat when you book.",
     icon: "bath",
     featured: true,
   },
@@ -92,20 +83,19 @@ export const services: Service[] = [
     slug: "nail-care",
     name: "Nail Care",
     short: "Nail trim and Dremel to the shortest safe length.",
-    detail:
-      "Trim and Dremel to the nails' shortest length. Book on its own as a quick visit, or add additional dogs at the same stop.",
+    detail: "Trim and Dremel to the nails' shortest length. Book on its own as a quick visit, or add more dogs at the same stop.",
     forWhom: "Any dog. Great as a standalone quick visit.",
     includes: ["Nail trim", "Dremel to shortest length"],
     pricing: [
-      { label: "Mani/Pedi Plz!", price: "$50" },
-      { label: "Addt'l Mani/Pedi Plz!", price: "$20" },
+      { label: "One dog", price: "$50" },
+      { label: "Each additional dog", price: "$20" },
     ],
     icon: "nails",
     featured: true,
   },
 ];
 
-// Add-ons available at booking (from MoeGo).
+// Add-ons available at booking.
 export const addOns = ["Extra care", "De-Matting Care", "Teeth Brushing", "Gland Expression"];
 
 export const steps = [
@@ -142,7 +132,7 @@ export const faq = [
   },
   {
     q: "How much does it cost?",
-    a: "De-shed packages start at $90 for short coats and $120 for double coats, by size. Nail care is $50. The booking page shows the exact price for your dog before you confirm — no surprises at the door.",
+    a: "Flat-coat baths are a fixed price by weight ($100–$165). Double-coat de-sheds are $130/hr for dogs up to 57 lb and $170/hr for 58–80 lb. Nail care is $50. Use the estimator on the home page — slide to your dog's weight and it shows the number.",
   },
   {
     q: "Is it cage-free?",

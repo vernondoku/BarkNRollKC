@@ -2,31 +2,34 @@ import Link from "next/link";
 import { site, steps, faq } from "@/data/site";
 import ServiceCards from "@/components/ServiceCards";
 import { Check } from "@/components/Icons";
+import Bubbles from "@/components/Bubbles";
+import QuoteEstimator from "@/components/QuoteEstimator";
 
-const tickerItems = ["Baths that come to you", "De-shedding done right", "Cage-free, one dog at a time", "Nail care included", "Kansas City, both sides of the line"];
+const tickerItems = ["🫧 Bubble baths on board", "🐾 De-shedding done right", "🚐 Grooming that comes to you", "✨ Cage-free, one dog at a time", "🦴 Priced by the pound, not the mood"];
 
 export default function Home() {
   return (
     <>
       <section className="hero">
+        <Bubbles />
         <div className="wrap">
           <div>
             <span className="kicker">Mobile dog bathing &amp; de-shedding</span>
-            <h1>Clean dog. <em>Less fur.</em> Zero driving.</h1>
+            <h1>Clean dog. <em>Less fur.</em> <span className="wiggle">Zero driving.</span></h1>
             <p className="lede">
-              Bark n&rsquo; Roll KC brings the bath to your driveway. Double-coat and short-coat de-shed packages — bath, blow dry, brush out, nails, ears and teeth — done in a fully equipped van, one dog at a time, no crates.
+              Bark n&rsquo; Roll KC brings the bath to your driveway. Double-coat de-sheds, flat-coat baths and nail care — warm towels, high-velocity dry, brush out — in a fully equipped van, one dog at a time, no crates.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href={site.bookingUrl}>Book a bath</a>
-              <Link className="btn btn-ghost" href="/services/">See services</Link>
+              <a className="btn btn-ghost" href="#quote">Get a quote in 10 seconds</a>
             </div>
             <p className="hero-note">Serving {site.serviceArea}. Questions? <a href={site.phoneHref}>{site.phone}</a></p>
           </div>
           <aside className="hero-card" aria-label="What we do">
             <h3>Built for shedders</h3>
             <ul>
-              <li><Check /> <span><strong>Double Coat De-Shed</strong> — Huskies, Shepherds, Goldens, Corgis — from $120</span></li>
-              <li><Check /> <span><strong>Short Coat De-Shed</strong> — Labs, Pitties, Boxers, Beagles — from $90</span></li>
+              <li><Check /> <span><strong>Double Coat De-Shed</strong> — Huskies, Shepherds, Goldens, Corgis — from $130</span></li>
+              <li><Check /> <span><strong>Flat Coat Bath &amp; Brush</strong> — Labs, Pitties, Boxers, Beagles — from $100</span></li>
               <li><Check /> <span><strong>Nail Care</strong> — trim and Dremel, $50</span></li>
               <li><Check /> <span><strong>Add-ons</strong> — de-matting, extra care, gland expression</span></li>
             </ul>
@@ -37,15 +40,25 @@ export default function Home() {
 
       <div className="ticker" aria-hidden>
         <div className="ticker-track">
-          {[...tickerItems, ...tickerItems].map((t, i) => <span key={i}>🐾 {t}</span>)}
+          {[...tickerItems, ...tickerItems].map((t, i) => <span key={i}>{t}</span>)}
         </div>
       </div>
+
+      <section className="section quote-section">
+        <Bubbles tone="pink" />
+        <div className="wrap">
+          <span className="kicker">Quote estimator</span>
+          <h2>What&rsquo;ll it cost? Slide to your dog.</h2>
+          <p className="lede">Real prices, straight from our booking system. Pick a weight and a coat and the number is the number.</p>
+          <QuoteEstimator />
+        </div>
+      </section>
 
       <section className="section" id="services">
         <div className="wrap">
           <span className="kicker">Services</span>
-          <h2>De-shed packages and nail care</h2>
-          <p className="lede">Pick the package that matches the coat. Every package includes nails, ears and teeth. Prices are by size.</p>
+          <h2>Three things. Done really well.</h2>
+          <p className="lede">Pick the one that matches the coat. De-sheds include nails, ears and teeth. Prices go by weight.</p>
           <ServiceCards featuredOnly />
           <p style={{ marginTop: 24 }}><Link href="/services/" className="btn btn-ghost">Full details &amp; pricing</Link></p>
         </div>
@@ -89,6 +102,7 @@ export default function Home() {
       </section>
 
       <section className="cta">
+        <Bubbles />
         <div className="wrap">
           <h2>Ready for a cleaner couch?</h2>
           <p>Book online in a couple of minutes. We&rsquo;ll confirm by text.</p>
