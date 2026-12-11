@@ -21,6 +21,9 @@ export const site = {
     url: "https://petrinserepeat.com",
   },
   social: [] as { label: string; href: string }[],
+  hours: { days: "Tuesday – Saturday", time: "9:00 AM – 5:00 PM", closed: "Sunday & Monday" },
+  // Schema.org OpeningHoursSpecification
+  openingHours: [{ dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "17:00" }],
 };
 
 export type Service = {

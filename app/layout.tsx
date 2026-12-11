@@ -24,6 +24,7 @@ const jsonLd = {
   image: `${site.url}/logo.png`,
   description: site.description,
   areaServed: { "@type": "City", name: "Kansas City" },
+  openingHoursSpecification: site.openingHours.map((h) => ({ "@type": "OpeningHoursSpecification", ...h })),
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Mobile dog grooming services",

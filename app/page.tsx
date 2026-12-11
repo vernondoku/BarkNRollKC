@@ -121,6 +121,7 @@ export default function Home() {
           <div>
             <p><strong>Phone</strong><br /><a href={site.phoneHref}>{site.phone}</a></p>
             <p><strong>Email</strong><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+            <p><strong>Hours</strong><br />{site.hours.days}, {site.hours.time}<br /><span className="muted">Closed {site.hours.closed}</span></p>
             <p><strong>Service area</strong><br />{site.serviceArea}.</p>
           </div>
         </div>
