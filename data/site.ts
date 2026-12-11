@@ -14,7 +14,7 @@ export const site = {
   serviceArea: "Kansas City and surrounding areas, both sides of the state line",
   // The only booking entry point. Swap this for the Bark n' Roll booking platform
   // when Phase 1 ships; nothing else on the site needs to change.
-  bookingUrl: "https://booking.moego.pet/ol/PetRinseRepeatMobileGrooming/book",
+  bookingUrl: "https://booking.moego.pet/ol/landing?name=PetRinseRepeatMobileGrooming",
   // Sister brand for haircuts — we send styling work there instead of pretending to do it.
   haircutReferral: {
     name: "Pet Rinse Repeat",
