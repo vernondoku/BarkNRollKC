@@ -3,7 +3,7 @@ import { site, steps, faq } from "@/data/site";
 import ServiceCards from "@/components/ServiceCards";
 import { Check } from "@/components/Icons";
 
-const tickerItems = ["Baths that come to you", "De-shedding done right", "Cage-free, one dog at a time", "Nails, paws, ears, teeth", "Kansas City, both sides of the line"];
+const tickerItems = ["Baths that come to you", "De-shedding done right", "Cage-free, one dog at a time", "Nail care included", "Kansas City, both sides of the line"];
 
 export default function Home() {
   return (
@@ -14,7 +14,7 @@ export default function Home() {
             <span className="kicker">Mobile dog bathing &amp; de-shedding</span>
             <h1>Clean dog. <em>Less fur.</em> Zero driving.</h1>
             <p className="lede">
-              Bark n&rsquo; Roll KC brings the bath to your driveway. Flat-coat baths, double-coat de-shedding, shave-downs and the maintenance stuff — nails, paws, ears, teeth — done in a fully equipped van, one dog at a time, no crates.
+              Bark n&rsquo; Roll KC brings the bath to your driveway. Double-coat and short-coat de-shed packages — bath, blow dry, brush out, nails, ears and teeth — done in a fully equipped van, one dog at a time, no crates.
             </p>
             <div className="hero-actions">
               <a className="btn btn-primary" href={site.bookingUrl}>Book a bath</a>
@@ -25,10 +25,10 @@ export default function Home() {
           <aside className="hero-card" aria-label="What we do">
             <h3>Built for shedders</h3>
             <ul>
-              <li><Check /> <span><strong>Flat-coat bath &amp; brush</strong> — Labs, Pitties, Boxers, Beagles</span></li>
-              <li><Check /> <span><strong>Double-coat de-shed</strong> — Huskies, Shepherds, Goldens, Corgis</span></li>
-              <li><Check /> <span><strong>Shave-down</strong> — one short length, matted coats welcome</span></li>
-              <li><Check /> <span><strong>Add-ons</strong> — nail trim, paw pads, ear cleaning, teeth brushing</span></li>
+              <li><Check /> <span><strong>Double Coat De-Shed</strong> — Huskies, Shepherds, Goldens, Corgis — from $120</span></li>
+              <li><Check /> <span><strong>Short Coat De-Shed</strong> — Labs, Pitties, Boxers, Beagles — from $90</span></li>
+              <li><Check /> <span><strong>Nail Care</strong> — trim and Dremel, $50</span></li>
+              <li><Check /> <span><strong>Add-ons</strong> — de-matting, extra care, gland expression</span></li>
             </ul>
             <p className="hero-note">No styled haircuts here — that&rsquo;s our sister company <a href={site.haircutReferral.url}>{site.haircutReferral.name}</a>.</p>
           </aside>
@@ -44,10 +44,10 @@ export default function Home() {
       <section className="section" id="services">
         <div className="wrap">
           <span className="kicker">Services</span>
-          <h2>Baths, de-shedding and upkeep</h2>
-          <p className="lede">Pick the bath that matches the coat, add what the dog needs. Pricing shows for your dog&rsquo;s size when you book.</p>
+          <h2>De-shed packages and nail care</h2>
+          <p className="lede">Pick the package that matches the coat. Every package includes nails, ears and teeth. Prices are by size.</p>
           <ServiceCards featuredOnly />
-          <p style={{ marginTop: 24 }}><Link href="/services/" className="btn btn-ghost">All services &amp; add-ons</Link></p>
+          <p style={{ marginTop: 24 }}><Link href="/services/" className="btn btn-ghost">Full details &amp; pricing</Link></p>
         </div>
       </section>
 
@@ -68,7 +68,7 @@ export default function Home() {
           <div className="honest">
             <div>
               <h3>Need a real haircut?</h3>
-              <p>We don&rsquo;t do breed trims or scissor styling, and we won&rsquo;t pretend to. For Doodles, Shih Tzus and anything that needs a shape, book {site.haircutReferral.name} — same family, full-service groomers.</p>
+              <p>We don&rsquo;t do haircuts, breed trims or scissor styling, and we won&rsquo;t pretend to. For Doodles, Shih Tzus and anything that needs a shape, book {site.haircutReferral.name} — same family, full-service groomers.</p>
             </div>
             <a className="btn btn-secondary" href={site.haircutReferral.url}>Go to {site.haircutReferral.name}</a>
           </div>

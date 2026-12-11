@@ -162,3 +162,8 @@ p { margin: 0 0 1em; }
 
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 16px; background: var(--yellow); padding: 8px 12px; z-index: 50; }
+
+.card .price { font-weight: 700; color: var(--pink-dark); margin: 6px 0 0; }
+table.pricing { border-collapse: collapse; width: 100%; margin-top: 6px; }
+table.pricing td { padding: 6px 0; border-bottom: 1px solid rgba(30,41,59,.1); }
+table.pricing td:last-child { text-align: right; font-weight: 700; }

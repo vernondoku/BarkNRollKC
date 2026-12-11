@@ -6,7 +6,7 @@ export const site = {
   legalName: "Bark N Roll KC",
   tagline: "Mobile baths, de-shedding and maintenance grooming — at your door.",
   description:
-    "Bark n' Roll KC is a mobile dog bathing and de-shedding service in Kansas City. Flat-coat baths, double-coat de-shed, shave-downs, nail trims, paw pad trims, ear cleaning and teeth brushing — done in a fully equipped van at your home.",
+    "Bark n' Roll KC is a mobile dog bathing and de-shedding service in Kansas City. Double-coat and short-coat de-shed packages and nail care — done in a fully equipped van at your home.",
   url: "https://barknrollkc.com",
   phone: "(816) 300-2348",
   phoneHref: "tel:+18163002348",
@@ -30,81 +30,83 @@ export type Service = {
   detail: string;
   forWhom: string;
   includes: string[];
+  // Real prices from the MoeGo booking page (what the customer sees when they book).
+  pricing: { label: string; price: string }[];
+  priceNote?: string;
   icon: "bath" | "deshed" | "shave" | "nails" | "paws" | "ears" | "teeth";
   featured?: boolean;
 };
 
+// Mirrors the services switched on for online booking in MoeGo — nothing else is listed.
 export const services: Service[] = [
   {
-    slug: "flat-coat-bath",
-    name: "Flat-Coat Bath & Brush",
-    short: "Shampoo, condition, blow-dry and brush-out for short and smooth coats.",
-    detail:
-      "A full bath for dogs with flat or short coats: Labs, Pit mixes, Boxers, Beagles, Frenchies and friends. We wash, condition, high-velocity dry and brush out loose hair so the shine comes back and the dog smell leaves.",
-    forWhom: "Short, smooth and flat-coated dogs of any size.",
-    includes: ["Bath and conditioner", "High-velocity blow-dry", "Brush-out", "Ear check and wipe"],
-    icon: "bath",
-    featured: true,
-  },
-  {
     slug: "double-coat-deshed",
-    name: "Double-Coat De-Shed Bath",
-    short: "Deep de-shedding bath and blow-out for dogs that leave fur on everything.",
+    name: "Double Coat De-Shed — The Works!",
+    short: "The full de-shed package for dogs with an undercoat.",
     detail:
-      "For Huskies, Shepherds, Goldens, Corgis, Aussies and any dog with an undercoat. De-shedding shampoo and conditioner loosen the dead undercoat, a long high-velocity blow-out pushes it out, and a thorough brush and rake finish the job. Most of what would have ended up on your couch ends up in the van instead.",
+      "For Huskies, Shepherds, Goldens, Corgis, Aussies and any dog with an undercoat. Luxury bath with warm towel service, high-velocity blow dry, brush out, feet/feather/skirt/booty trim, nail care (Dremel included), ear cleaning and teeth brushing.",
     forWhom: "Double-coated breeds and heavy shedders.",
-    includes: ["De-shedding bath and conditioner", "Extended high-velocity blow-out", "Undercoat rake and brush-out", "Ear check and wipe"],
+    includes: [
+      "Luxury bath w/ warm towel service",
+      "High-velocity blow dry",
+      "Brush out",
+      "Feet / feather / skirt / booty trim",
+      "Nail care (Dremel included)",
+      "Ear cleaning",
+      "Teeth brushing",
+    ],
+    pricing: [
+      { label: "Small", price: "$120" },
+      { label: "Medium", price: "$150" },
+      { label: "Large", price: "$180" },
+    ],
+    priceNote: "Starting at — final price confirmed by size and coat when you book.",
     icon: "deshed",
     featured: true,
   },
   {
-    slug: "shave-down",
-    name: "Shave-Down",
-    short: "A short, even all-over clip for matted coats or owners who want low maintenance.",
+    slug: "short-coat-deshed",
+    name: "Short Coat De-Shed — The Works!",
+    short: "The full package for short and flat coats that still shed.",
     detail:
-      "One clipper length over the whole body — practical, not a styled haircut. Right for matted coats that can't be brushed out, dogs who overheat, or owners who just want easy upkeep between visits. Includes a bath.",
-    forWhom: "Matted coats and dogs whose owners want a simple, short clip.",
-    includes: ["Bath and blow-dry", "All-over clip, one length", "Sanitary and paw-pad tidy"],
-    icon: "shave",
+      "For Labs, Pit mixes, Boxers, Beagles, Frenchies and friends. Luxury bath with warm towel service, high-velocity blow dry, brush out, nail care (Dremel included), ear cleaning and teeth brushing.",
+    forWhom: "Short, smooth and flat-coated dogs of any size.",
+    includes: [
+      "Luxury bath w/ warm towel service",
+      "High-velocity blow dry",
+      "Brush out",
+      "Nail care (Dremel included)",
+      "Ear cleaning",
+      "Teeth brushing",
+    ],
+    pricing: [
+      { label: "Small", price: "$90" },
+      { label: "Medium", price: "$110" },
+      { label: "Large", price: "$130" },
+    ],
+    priceNote: "Starting at — final price confirmed by size and coat when you book.",
+    icon: "bath",
     featured: true,
   },
   {
-    slug: "nail-trim",
-    name: "Nail Trim",
-    short: "Clip and file so nails stop clicking on the floor.",
-    detail: "Trimmed and smoothed. Can be booked on its own or added to any bath.",
+    slug: "nail-care",
+    name: "Nail Care",
+    short: "Nail trim and Dremel to the shortest safe length.",
+    detail:
+      "Trim and Dremel to the nails' shortest length. Book on its own as a quick visit, or add additional dogs at the same stop.",
     forWhom: "Any dog. Great as a standalone quick visit.",
-    includes: ["Clip", "File or grind smooth"],
+    includes: ["Nail trim", "Dremel to shortest length"],
+    pricing: [
+      { label: "Mani/Pedi Plz!", price: "$50" },
+      { label: "Addt'l Mani/Pedi Plz!", price: "$20" },
+    ],
     icon: "nails",
-  },
-  {
-    slug: "paw-pad-trim",
-    name: "Paw Pad Trim",
-    short: "Hair between the pads trimmed for better traction and cleaner floors.",
-    detail: "Clears the fur that grows between the pads so your dog grips the floor and tracks in less mud and snow.",
-    forWhom: "Dogs with hairy feet — most medium and long coats.",
-    includes: ["Pad hair trimmed flush"],
-    icon: "paws",
-  },
-  {
-    slug: "ear-cleaning",
-    name: "Ear Cleaning",
-    short: "Gentle cleaning and drying to cut down on odor and gunk.",
-    detail: "A vet-safe cleaner, a wipe-out and a dry. We'll tell you if we see something a vet should look at.",
-    forWhom: "Floppy-eared breeds and swimmers especially.",
-    includes: ["Cleaning solution", "Wipe-out and dry"],
-    icon: "ears",
-  },
-  {
-    slug: "teeth-brushing",
-    name: "Teeth Brushing",
-    short: "Dog-safe toothpaste and a brush to slow plaque and freshen breath.",
-    detail: "Not a dental cleaning — that's a vet job. This is the upkeep between vet visits that most dogs never get.",
-    forWhom: "Any dog that will tolerate it. Most do after a visit or two.",
-    includes: ["Brush with dog-safe toothpaste"],
-    icon: "teeth",
+    featured: true,
   },
 ];
+
+// Add-ons available at booking (from MoeGo).
+export const addOns = ["Extra care", "De-Matting Care", "Teeth Brushing", "Gland Expression"];
 
 export const steps = [
   {
@@ -124,7 +126,7 @@ export const steps = [
 export const faq = [
   {
     q: "Do you do haircuts?",
-    a: `Not styled ones. We do shave-downs (one short length all over) but we don't do breed trims or scissor work. If your dog needs a real haircut, our sister company ${site.haircutReferral.name} does full-service grooming — we'll point you there.`,
+    a: `No. We do baths, de-shedding and nail care — not breed trims or scissor work. If your dog needs a real haircut, our sister company ${site.haircutReferral.name} does full-service grooming — we'll point you there.`,
   },
   {
     q: "What dogs are a good fit?",
@@ -140,7 +142,7 @@ export const faq = [
   },
   {
     q: "How much does it cost?",
-    a: "It depends on size and coat. The booking page shows the price for your dog before you confirm — no surprises at the door.",
+    a: "De-shed packages start at $90 for short coats and $120 for double coats, by size. Nail care is $50. The booking page shows the exact price for your dog before you confirm — no surprises at the door.",
   },
   {
     q: "Is it cage-free?",

@@ -12,6 +12,7 @@ export default function ServiceCards({ featuredOnly = false }: { featuredOnly?: 
           <h3>{s.name}</h3>
           <p>{s.short}</p>
           <p className="for">{s.forWhom}</p>
+          <p className="price">{s.priceNote ? "From " : ""}{s.pricing[0].price}{s.pricing.length > 1 && s.priceNote ? ` – ${s.pricing[s.pricing.length - 1].price}` : ""}</p>
           <div className="links">
             <a className="btn btn-secondary" href={site.bookingUrl}>Book</a>
             <Link className="more" href={`/services/#${s.slug}`}>Details →</Link>
