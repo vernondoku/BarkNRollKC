@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site, steps, faq } from "@/data/site";
 import ServiceCards from "@/components/ServiceCards";
 import { Check } from "@/components/Icons";
-import Bubbles from "@/components/Bubbles";
+import Bubbles, { Wave } from "@/components/Bubbles";
 import QuoteEstimator from "@/components/QuoteEstimator";
 
 const tickerItems = ["🫧 Bubble baths on board", "🐾 De-shedding done right", "🚐 Grooming that comes to you", "✨ Cage-free, one dog at a time", "🦴 Priced by the pound, not the mood"];
@@ -12,6 +12,7 @@ export default function Home() {
     <>
       <section className="hero">
         <Bubbles />
+        <Wave />
         <div className="wrap">
           <div>
             <span className="kicker">Mobile dog bathing &amp; de-shedding</span>
