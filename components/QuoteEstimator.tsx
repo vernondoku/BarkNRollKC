@@ -40,8 +40,13 @@ export default function QuoteEstimator() {
           <output className="quote-lbs" htmlFor="lbs"><span className="quote-dog" aria-hidden>{dogEmoji}</span> {lbs} lb · {tier.label}</output>
         </label>
         <input id="lbs" type="range" min={1} max={120} value={lbs} onChange={(e) => setLbs(Number(e.target.value))} aria-valuetext={`${lbs} pounds, ${tier.label}`} />
-        <div className="quote-ticks" aria-hidden>
-          {tiers.map((t) => <span key={t.key} className={t.key === tier.key ? "on" : ""}>{t.label}<small>{t.min}–{t.max} lb</small></span>)}
+        <div className="quote-ticks" role="group" aria-label="Size">
+          {tiers.map((t) => (
+            <button type="button" key={t.key} className={t.key === tier.key ? "on" : ""} aria-pressed={t.key === tier.key}
+              onClick={() => setLbs(Math.round((t.min + t.max) / 2))}>
+              {t.label}<small>{t.min}–{t.max} lb</small>
+            </button>
+          ))}
         </div>
 
         <fieldset className="quote-coat">
