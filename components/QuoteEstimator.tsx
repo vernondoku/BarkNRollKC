@@ -23,7 +23,7 @@ export default function QuoteEstimator() {
   } else if (deshedHourly[tier.key]) {
     const rate = deshedHourly[tier.key]!;
     headline = `from ${money(rate)}`;
-    sub = `Double-coat de-shed · ${tier.label} (${tier.min}–${tier.max} lb) · 1-hour minimum, then ${money(rate)}/hr in 15-minute increments`;
+    sub = `Double-coat de-shed · ${tier.label} (${tier.min}–${tier.max} lb) · ${money(rate)}/hr (1 hr min) · billed in 15-min increments after`;
     steps = tier.key === "large" ? deshedSteps.large : deshedSteps.smallMedium;
   } else {
     headline = "Call us";
