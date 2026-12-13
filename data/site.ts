@@ -46,7 +46,7 @@ export const services: Service[] = [
     name: "Double Coat De-Shed",
     short: "The full de-shed treatment for dogs with an undercoat. Billed by time.",
     detail:
-      "For Huskies, Shepherds, Goldens, Corgis, Aussies and any dog with an undercoat. Luxury bath with warm towel service, high-velocity blow dry, brush out, feet/feather/skirt/booty trim, nail care (Dremel included), ear cleaning and teeth brushing. Priced by the hour — heavier undercoats take longer.",
+      "For Huskies, Shepherds, Goldens, Labs, Corgis, Aussies and any dog with an undercoat. Luxury bath with warm towel service, high-velocity blow dry, brush out, feet/feather/skirt/booty trim, nail care (Dremel included), ear cleaning and teeth brushing. Priced by the hour — heavier undercoats take longer.",
     forWhom: "Double-coated breeds and heavy shedders.",
     includes: [
       "Luxury bath w/ warm towel service",
@@ -70,7 +70,7 @@ export const services: Service[] = [
     name: "Flat Coat Bath & Brush Out",
     short: "Fixed-price bath and brush for short and smooth coats.",
     detail:
-      "For Labs, Pit mixes, Boxers, Beagles, Frenchies and friends. Luxury bath with warm towel service, high-velocity blow dry and a full brush out to pull the loose hair before it ends up on your couch.",
+      "For Pit mixes, Boxers, Beagles, Frenchies, Dobermans and friends. Luxury bath with warm towel service, high-velocity blow dry and a full brush out to pull the loose hair before it ends up on your couch.",
     forWhom: "Short, smooth and flat-coated dogs of any size.",
     includes: ["Luxury bath w/ warm towel service", "High-velocity blow dry", "Brush out"],
     pricing: [

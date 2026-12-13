@@ -52,10 +52,10 @@ export default function QuoteEstimator() {
         <fieldset className="quote-coat">
           <legend className="quote-label">What kind of coat?</legend>
           <button type="button" className={coat === "flat" ? "on" : ""} onClick={() => setCoat("flat")} aria-pressed={coat === "flat"}>
-            <strong>Flat / short</strong><span>Labs, Pitties, Boxers, Beagles</span>
+            <strong>Flat / short</strong><span>Pitties, Boxers, Beagles, Dobermans</span>
           </button>
           <button type="button" className={coat === "double" ? "on" : ""} onClick={() => setCoat("double")} aria-pressed={coat === "double"}>
-            <strong>Double coat</strong><span>Huskies, Shepherds, Goldens, Corgis</span>
+            <strong>Double coat</strong><span>Huskies, Shepherds, Goldens, Labs</span>
           </button>
         </fieldset>
 

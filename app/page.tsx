@@ -29,8 +29,8 @@ export default function Home() {
           <aside className="hero-card" aria-label="What we do">
             <h3>Built for shedders</h3>
             <ul>
-              <li><Check /> <span><strong>Double Coat De-Shed</strong> — Huskies, Shepherds, Goldens, Corgis — from $130</span></li>
-              <li><Check /> <span><strong>Flat Coat Bath &amp; Brush</strong> — Labs, Pitties, Boxers, Beagles — from $100</span></li>
+              <li><Check /> <span><strong>Double Coat De-Shed</strong> — Huskies, Shepherds, Goldens, Labs, Corgis — from $130</span></li>
+              <li><Check /> <span><strong>Flat Coat Bath &amp; Brush</strong> — Pitties, Boxers, Beagles, Dobermans — from $100</span></li>
               <li><Check /> <span><strong>Nail Care</strong> — trim and Dremel, $50</span></li>
               <li><Check /> <span><strong>Add-ons</strong> — de-matting, extra care, gland expression</span></li>
             </ul>
