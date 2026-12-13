@@ -61,7 +61,7 @@ export const services: Service[] = [
       { label: "Small / Medium (1–57 lb)", price: "$130/hr" },
       { label: "Large (58–80 lb)", price: "$170/hr" },
     ],
-    priceNote: "First hour is the starting price; booked in 15-minute steps up to 2 hrs (2.5 hrs for Large). 81+ lb quoted by phone.",
+    priceNote: "1-hour minimum is the base price. If the groom runs long it's billed in 15-minute steps at the hourly rate. Time varies with behavior, coat condition, size and service — your groomer sets the final price after the groom. 81+ lb quoted by phone.",
     icon: "deshed",
     featured: true,
   },
@@ -104,7 +104,7 @@ export const addOns = ["Extra care", "De-Matting Care", "Teeth Brushing", "Gland
 export const steps = [
   {
     title: "Book online",
-    body: "Pick a service and a time that works. You'll see pricing for your dog's size and coat before you confirm.",
+    body: "Pick the service for your dog at the base price. Our scheduler reviews every request, places you on the best route, and reaches out to confirm a time that works for you.",
   },
   {
     title: "We come to you",
@@ -135,7 +135,15 @@ export const faq = [
   },
   {
     q: "How much does it cost?",
-    a: "Flat-coat baths are a fixed price by weight ($100–$165). Double-coat de-sheds are $130/hr for dogs up to 57 lb and $170/hr for 58–80 lb. Nail care is $50. Use the estimator on the home page — slide to your dog's weight and it shows the number.",
+    a: "Flat-coat baths are a fixed price by weight ($100–$165). Double-coat de-sheds have a 1-hour minimum — $130 for dogs up to 57 lb, $170 for 58–80 lb — and run longer in 15-minute steps if the coat needs it. Nail care is $50. You book at the base price; your groomer sets the final time and price once the groom is done. The estimator on the home page gives you the number for your dog.",
+  },
+  {
+    q: "Why can't I pick an exact time when I book?",
+    a: "Because we're a van, not a storefront. Every booking gets placed on a route so we're not driving across the metro between dogs. Our scheduler looks at your area and reaches out with the time that works for the route — usually a window, not a to-the-minute slot.",
+  },
+  {
+    q: "Why is the de-shed price a 'from' price?",
+    a: "A de-shed is billed by time with a 1-hour minimum. We have a good idea how long a breed's coat takes, but behavior, coat condition, size and the service you pick all change it, and we don't know for sure until the groom is done. You book at the base price and your groomer sets the final time and price on the back end.",
   },
   {
     q: "Is it cage-free?",

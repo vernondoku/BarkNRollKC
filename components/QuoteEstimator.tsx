@@ -23,7 +23,7 @@ export default function QuoteEstimator() {
   } else if (deshedHourly[tier.key]) {
     const rate = deshedHourly[tier.key]!;
     headline = `from ${money(rate)}`;
-    sub = `Double-coat de-shed · ${tier.label} (${tier.min}–${tier.max} lb) · billed at ${money(rate)}/hr`;
+    sub = `Double-coat de-shed · ${tier.label} (${tier.min}–${tier.max} lb) · 1-hour minimum, then ${money(rate)}/hr`;
     steps = tier.key === "large" ? deshedSteps.large : deshedSteps.smallMedium;
   } else {
     headline = "Call us";
@@ -70,12 +70,16 @@ export default function QuoteEstimator() {
         <div className="quote-price">{nails ? money(nailCare.single) : headline}</div>
         <p className="quote-sub">{nails ? "Nail trim and Dremel, standalone visit" : sub}</p>
         {!nails && steps && (
-          <ul className="quote-steps">
-            {steps.map((s) => <li key={s.hrs}><span>{s.hrs} hr</span><strong>{money(s.price)}</strong></li>)}
-          </ul>
+          <>
+            <p className="quote-steps-label">If the groom runs long, it&rsquo;s billed in 15-minute steps:</p>
+            <ul className="quote-steps">
+              {steps.map((s) => <li key={s.hrs}><span>{s.hrs} hr{s.hrs === 1 ? " (base)" : ""}</span><strong>{money(s.price)}</strong></li>)}
+            </ul>
+          </>
         )}
-        {!nails && coat === "double" && !isXL && <p className="quote-note">De-sheds are billed by time. Heavier undercoats take longer — you&rsquo;ll see the time options when you book.</p>}
-        {!nails && coat === "flat" && <p className="quote-note">Fixed price. Includes bath, blow-dry and brush out.</p>}
+        {!nails && coat === "double" && !isXL && <p className="quote-note">Groom time varies with behavior, coat type and condition, size, and the service. You book at the base price; the final time and price are set by your groomer once the groom is done.</p>}
+        {!nails && coat === "flat" && <p className="quote-note">Fixed price for the bath and brush out. If the coat needs extra work, your groomer will talk to you first.</p>}
+        {!nails && <p className="quote-note">After you book, our scheduler places you on the best route and reaches out to confirm a time that works.</p>}
         <a className="btn btn-primary" href={nails || !isXL || coat === "flat" ? site.bookingUrl : site.phoneHref}>
           {!nails && coat === "double" && isXL ? `Call ${site.phone}` : "Book this"}
         </a>
