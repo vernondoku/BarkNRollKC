@@ -8,8 +8,8 @@ export const site = {
   description:
     "Bark n' Roll KC is a mobile dog bathing and de-shedding service in Kansas City. Double-coat de-sheds, flat-coat baths and nail care, priced by weight — done in a fully equipped van at your home.",
   url: "https://barknrollkc.com",
-  phone: "(816) 343-8649",
-  phoneHref: "tel:+18163438649",
+  phone: "(816) 307-0087",
+  phoneHref: "tel:+18163070087",
   email: "barknrollkc@gmail.com",
   serviceArea: "Kansas City and surrounding areas, both sides of the state line",
   // The only booking entry point. Swap this for the Bark n' Roll booking platform

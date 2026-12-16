@@ -19,7 +19,7 @@ const jsonLd = {
   "@id": `${site.url}/#business`,
   name: site.legalName,
   url: site.url,
-  telephone: "+1-816-343-8649",
+  telephone: "+1-816-307-0087",
   email: site.email,
   image: `${site.url}/logo.png`,
   description: site.description,
