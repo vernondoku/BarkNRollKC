@@ -12,9 +12,9 @@ export const site = {
   phoneHref: "tel:+18163070087",
   email: "barknrollkc@gmail.com",
   serviceArea: "Kansas City and surrounding areas, both sides of the state line",
-  // The only booking entry point. Swap this for the Bark n' Roll booking platform
-  // when Phase 1 ships; nothing else on the site needs to change.
-  bookingUrl: "https://booking.moego.pet/ol/landing?name=PetRinseRepeatMobileGrooming",
+  // The only booking entry point. Bark n' Roll's own MoeGo storefront slug
+  // (renamed from PetRinseRepeatMobileGrooming by MoeGo support, Dec 2026).
+  bookingUrl: "https://booking.moego.pet/ol/BarkNRollKC/book",
   // Sister brand for haircuts — we send styling work there instead of pretending to do it.
   haircutReferral: {
     name: "Pet Rinse Repeat",
